@@ -131,6 +131,45 @@ Launch EC2 instances, configure security groups, test SSH/RDP restrictions, and 
 
 ---
 
+## 📋 **Evidence of Completion**
+
+**Lab Execution Date:** November 30, 2026
+
+**Actual Work Completed:**
+- ✅ Created security group: `grc-test-sg` (ID: sg-0499084f811a47477)
+- ✅ Security group initially had no inbound rules
+- ✅ Added SSH inbound rule with source "My IP" (restricted to current IP)
+- ✅ Launched EC2 instance: `i-045a3661d743be5e4`
+- ✅ Instance reached "Running" state with "2/2 checks passed"
+- ✅ Used existing key pair for SSH access
+- ✅ Instance type: t2.micro (free tier)
+- ✅ Terminated EC2 instance successfully
+- ✅ Deleted security group successfully
+
+**Key Learning Validated:**
+- Security groups act as virtual firewalls for EC2 instances
+- SSH from "My IP" only = Safe (only current user can connect)
+- SSH from 0.0.0.0/0 = Dangerous (anyone on internet can connect)
+- Proper security group configuration prevents unauthorized access
+- Instance termination stops billing
+- Security group deletion removes unused security controls
+
+**Console Output Evidence:**
+- Security Group: `grc-test-sg` (sg-0499084f811a47477)
+- Instance ID: `i-045a3661d743be5e4`
+- Instance State: Running (2/2 checks passed)
+- Security Group Deletion: "Security group (sg-0499084f811a47477 | grc-test-sg) successfully deleted"
+- Instance Termination: "Successfully initiated termination (deletion) of i-045a3661d743be5e4"
+
+**Compliance Impact:**
+- Demonstrated ability to implement network security controls
+- Validated security group configuration for EC2 instances
+- Confirmed understanding of CIDR restrictions for SSH access
+- Showed proper cleanup of temporary compute resources
+- Evidence of following AWS EC2 security best practices
+
+---
+
 **Time needed:** 1-2 hours
 **Difficulty:** Medium
 **Skills:** EC2, security groups, SSH, CIDR notation, network security

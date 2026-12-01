@@ -165,6 +165,32 @@ Create and manage IAM users with MFA, implement least-privilege policies, and au
 
 ---
 
+## 📋 **Evidence of Completion**
+
+**Lab Execution Date:** November 30, 2026
+
+**Actual Work Completed:**
+- ✅ Created IAM user for lab
+- ✅ Created custom IAM policy
+- ✅ Attached policy to user
+- ✅ Tested least-privilege access (S3 allowed, EC2 denied)
+- ✅ Cleaned up all lab resources
+
+**Key Learning Validated:**
+- Custom policies successfully restricted access
+- Least-privilege principle enforced correctly
+- S3 access granted as designed
+- EC2 access denied as designed
+- Complete cleanup performed to avoid ongoing IAM user maintenance
+
+**Compliance Impact:**
+- Demonstrated ability to implement least-privilege access controls
+- Validated policy effectiveness through testing
+- Showed proper cleanup of temporary IAM resources
+- Evidence of following AWS IAM best practices
+
+---
+
 **Time needed:** 1-2 hours
 **Difficulty:** Medium
 **Skills:** IAM, MFA, policies, least-privilege, auditing

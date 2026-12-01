@@ -181,6 +181,45 @@ Create S3 buckets with different security settings, implement bucket policies, t
 
 ---
 
+## 📋 **Evidence of Completion**
+
+**Lab Execution Date:** November 30, 2026
+
+**Actual Work Completed:**
+- ✅ Created S3 bucket: `grc-test-bucket-terence-2024`
+- ✅ Enabled encryption using SSE-S3 (AWS-managed keys)
+- ✅ Enabled bucket versioning
+- ✅ Implemented HTTPS-only bucket policy (denies non-HTTPS access)
+- ✅ Blocked all public access (maximum security configuration)
+- ✅ Uploaded test file: `Test.txt` (25.2 KB)
+- ✅ Verified versioning functionality (delete marker message confirmed versioning active)
+- ✅ Permanently emptied bucket (including all object versions and delete markers)
+- ✅ Deleted bucket
+
+**Key Learning Validated:**
+- Versioning works correctly: "A delete marker was added to the current version. Previous versions are still retained"
+- Encryption successfully enabled for data-at-rest protection
+- HTTPS-only policy enforces secure connections
+- Public access blocking prevents unauthorized access
+- Proper cleanup required emptying all versions before bucket deletion
+
+**Console Output Evidence:**
+- Bucket: `grc-test-bucket-terence-2024`
+- Region: US East (N. Virginia) us-east-1
+- Object: `Test.txt` (25.2 KB, txt type)
+- S3 URI: `s3://grc-test-bucket-terence-2024/Test.txt`
+- ARN: `arn:aws:s3:::grc-test-bucket-terence-2024/Test.txt`
+- Versioning confirmation: Delete marker added, previous versions retained
+
+**Compliance Impact:**
+- Demonstrated ability to implement S3 security best practices
+- Validated encryption controls for data-at-rest protection
+- Confirmed HTTPS enforcement for data-in-transit protection
+- Showed proper versioning for data recovery and audit trails
+- Evidence of following AWS S3 security best practices
+
+---
+
 **Time needed:** 1-2 hours
 **Difficulty:** Medium
 **Skills:** S3, encryption, versioning, bucket policies, public access blocking

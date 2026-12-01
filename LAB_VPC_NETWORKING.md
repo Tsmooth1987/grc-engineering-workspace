@@ -145,6 +145,47 @@ Create VPC with public/private subnets, configure route tables, implement networ
 
 ---
 
+## 📋 **Evidence of Completion**
+
+**Lab Execution Date:** November 30, 2026
+
+**Actual Work Completed:**
+- ✅ Created custom VPC: `grc-test-vpc-vpc` (ID: vpc-0f3064d7f298c33ce)
+- ✅ VPC CIDR: 10.0.0.0/16
+- ✅ Created public subnet: CIDR 10.0.1.0/24 (us-east-1a)
+- ✅ Created private subnet: Initially attempted 10.0.2.0/24, adjusted to 10.0.20.0/24 due to overlap with existing 10.0.0.0/20 subnet
+- ✅ Created internet gateway: `grc-test-vpc-igw` (ID: igw-0870298794019fb1d)
+- ✅ Attached internet gateway to custom VPC (not default VPC)
+- ✅ Created route table: `grc-public-route-table` (ID: rtb-02e0c14bf292389f0)
+- ✅ Added route: 0.0.0.0/0 targeting the internet gateway
+- ✅ Associated public subnet with route table
+- ✅ Cleaned up all VPC resources including VPC, subnets, route tables, and internet gateway
+
+**Key Learning Validated:**
+- VPC CIDR planning requires checking for overlaps with existing subnets
+- Subnet CIDR must be valid IPv4 CIDR format
+- Internet gateway must be attached to the correct VPC (custom vs default)
+- Route tables direct traffic between subnets and internet
+- Default route 0.0.0.0/0 to IGW enables internet access
+- Cleanup requires removing dependencies in correct order (route table associations, then route table, then IGW, then subnets, then VPC)
+
+**Console Output Evidence:**
+- VPC ID: vpc-0f3064d7f298c33ce (custom VPC, CIDR 10.0.0.0/16)
+- Default VPC ID: vpc-0d23ffe4ad44ce538 (CIDR 172.31.0.0/16)
+- Internet Gateway: igw-0870298794019fb1d
+- Route Table: rtb-02e0c14bf292389f0
+- Subnet CIDR adjusted from 10.0.2.0/24 to 10.0.20.0/24 due to overlap
+- Cleanup confirmation: "You successfully deleted vpc-0f3064d7f298c33ce / grc-test-vpc-vpc and 11 other resources"
+
+**Compliance Impact:**
+- Demonstrated ability to design VPC network architecture
+- Validated understanding of public/private subnet isolation
+- Confirmed proper routing configuration for internet access
+- Showed understanding of CIDR planning and overlap resolution
+- Evidence of following AWS VPC networking best practices
+
+---
+
 **Time needed:** 1-2 hours
 **Difficulty:** Medium
 **Skills:** VPC, subnets, route tables, internet gateway, networking

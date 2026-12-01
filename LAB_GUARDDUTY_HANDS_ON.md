@@ -71,3 +71,57 @@ No resources to clean up - GuardDuty is a managed service
 - Evidence-based security findings
 - Scalable threat intelligence
 - Remediation automation
+
+---
+
+## 📋 **Evidence of Completion**
+
+**Lab Execution Date:** November 30, 2026
+
+**Actual Work Completed:**
+- ✅ Accessed Amazon GuardDuty console
+- ✅ Reviewed GuardDuty dashboard and security posture
+- ✅ Reviewed active GuardDuty findings (3 findings)
+- ✅ Examined finding details: Root credentials usage
+- ✅ Finding details:
+  - Resource type: AccessKey
+  - Access key ID: ASIAUH43KNHXWGWIJOY2
+  - User type: Root
+  - User name: Root
+  - Finding type: Root credentials used (DescribeOrganization API)
+  - Severity: Low
+  - Source IP: 172.13.180.149
+  - Timeline: First seen 3 months ago, last seen 10 minutes ago
+- ✅ Reviewed GuardDuty settings
+- ✅ Confirmed AI-powered investigation enabled
+- ✅ Reviewed Detector ID: 98ce7fac727160e00f1870b309f72699
+- ✅ Reviewed service role configuration
+- ✅ Reviewed findings export options (EventBridge, S3)
+- ✅ Reviewed sample findings capability
+- ✅ Reviewed suspend/disable options
+
+**Key Learning Validated:**
+- GuardDuty provides continuous threat detection for AWS accounts
+- Findings are automatically generated and prioritized by severity
+- Root credential usage is flagged for security awareness
+- AI-powered investigation helps analyze findings automatically
+- Findings are automatically sent to EventBridge for automation
+- Can export findings to S3 for long-term storage and evidence
+- Sample findings available for testing and understanding finding types
+- GuardDuty can be suspended or disabled if needed
+
+**Console Output Evidence:**
+- Detector ID: 98ce7fac727160e00f1870b309f72699
+- Active Findings: 3
+- Finding Example: "The API DescribeOrganization was invoked using root credentials from IP address 172.13.180.149"
+- Severity: Low
+- AI-powered investigation: Enabled
+- Findings export: EventBridge (every 6 hours), S3 (not configured)
+- Service role: AWSServiceRoleForAmazonGuardDuty
+
+**Compliance Impact:**
+- Demonstrated ability to review and understand threat detection findings
+- Validated continuous security monitoring in the AWS account
+- Confirmed AI-powered threat analysis capabilities
+- Showed understanding of findings export for evidence collection
+- Evidence of automated threat detection and security monitoring
