@@ -326,4 +326,64 @@ Root
 
 ---
 
+## 📋 **Evidence of Completion**
+
+**Lab Execution Date:** December 3, 2026
+
+**Actual Work Completed:**
+- ✅ Created member account: GRC-Production-Workload-1
+- ✅ Used email alias: terence.j.webster+grcprod1@gmail.com
+- ✅ Account status: Active
+- ✅ Moved account to Production Workloads OU
+- ✅ Reviewed CrossAccountSecurityRole trust relationship
+- ✅ Enabled OrganizationTrail for all accounts in organization
+- ✅ CloudTrail now logs from entire organization
+
+**Key Learning Validated:**
+- AWS account creation requires unique email addresses (solved with + alias)
+- Member accounts can be moved between OUs for governance
+- SCPs attached to OUs apply to all accounts under that OU
+- CloudTrail can be enabled organization-wide for centralized logging
+- Cross-account roles use trust relationships for secure access
+- Multi-account architecture requires cost monitoring
+
+**Console Output Evidence:**
+- Organization: AWS Organization created with Root OU
+- Management Account: TerenceGRC1 (291846646255)
+- Member Account: GRC-Production-Workload-1 (Active)
+- Email Used: terence.j.webster+grcprod1@gmail.com
+- OU Assignment: Production Workloads (with DenySpecificRegions SCP)
+- CrossAccountSecurityRole Trust: Allows account 291846646255:root
+- CloudTrail: OrganizationTrail enabled for all accounts
+- SCP Applied: DenySpecificRegions (restricts to us-east-1, us-west-2)
+
+**Current Organization State:**
+```
+Root
+├── TerenceGRC1 (Management Account - 291846646255)
+│   ├── CrossAccountSecurityRole (IAM)
+│   └── OrganizationTrail (CloudTrail - Organization-wide)
+├── Security & Compliance (OU)
+└── Production Workloads (OU)
+    └── SCP: DenySpecificRegions (restricts to us-east-1, us-west-2)
+        └── GRC-Production-Workload-1 (Member Account - Active)
+```
+
+**Compliance Impact:**
+- Demonstrated ability to implement multi-account governance
+- Validated SCP attachment and effectiveness
+- Confirmed centralized logging for audit trails
+- Showed cross-account access patterns for security
+- Evidence of following AWS multi-account best practices
+- Foundation for enterprise-level GRC engineering
+
+**Cost Considerations:**
+- Member account: ~$0.50-1.00 per month (minimum)
+- CloudTrail: ~$0.50-2.00 per month (depends on log volume)
+- S3 storage: ~$0.02-0.10 per GB of logs
+- Estimated total: ~$1.00-3.00 per month
+- Recommendation: Monitor costs, close account if not needed
+
+---
+
 **Multi-account architecture foundation is complete!** 🎯
