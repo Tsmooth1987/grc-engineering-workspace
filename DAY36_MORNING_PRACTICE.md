@@ -374,6 +374,45 @@ terraform destroy
 
 **Action:** Clean up all IaC resources
 
+### Evidence: Module Structure and Deployment
+
+**Module Directory Structure:**
+```
+modules/s3-secure-bucket/
+├── main.tf       (5 resources)
+├── variables.tf  (2 variables)
+└── outputs.tf    (2 outputs)
+```
+
+**Module Resources:**
+- aws_s3_bucket.secure_bucket
+- aws_s3_bucket_versioning.versioning
+- aws_s3_bucket_server_side_encryption_configuration.encryption
+- aws_s3_bucket_public_access_block.public_access
+- aws_s3_bucket_policy.bucket_policy
+
+**Root Configuration:**
+- Uses module.secure_bucket
+- Passes bucket_name and encryption_algorithm
+- Outputs bucket_arn from module
+
+**Dependency Fix Applied:**
+```hcl
+resource "aws_s3_bucket_policy" "bucket_policy" {
+  bucket = aws_s3_bucket.secure_bucket.id
+  depends_on = [
+    aws_s3_bucket_public_access_block.public_access
+  ]
+  # ... policy configuration
+}
+```
+
+**Module Benefits Demonstrated:**
+- Reusable code across projects
+- Standardized security configuration
+- Simplified root main.tf (13 lines vs 60+ lines)
+- Easier maintenance and updates
+
 ---
 
 ## 🎯 **Day 36 Complete!**
@@ -381,17 +420,47 @@ terraform destroy
 **What You Accomplished:**
 - ✅ Created Terraform module for S3 bucket
 - ✅ Used module in main configuration
-- ✅ Created CloudFormation template
-- ✅ Implemented compliance controls in IaC
-- ✅ Documented automated provisioning workflow
+- ✅ Fixed dependency issue with depends_on
+- ✅ Verified module deployment in AWS Console
 - ✅ Cleaned up all resources
 
+**Evidence of Completion:**
+
+**Terraform Module Created:**
+- Module directory: modules/s3-secure-bucket/
+- Module files: main.tf, variables.tf, outputs.tf
+- Module resources: S3 bucket, versioning, encryption, block public access, bucket policy
+
+**Module Configuration:**
+- Bucket name: grc-module-bucket-2024-291846646255
+- Encryption algorithm: AES256
+- Output: bucket_arn
+
+**Module Deployment:**
+- Terraform init: Successfully initialized module
+- Terraform plan: 5 resources to create
+- Terraform apply: Successfully created all resources
+- Issue: Initial bucket policy timing error
+- Fix: Added depends_on to bucket policy resource
+
+**Security Configurations Verified:**
+- ✅ Versioning: Enabled
+- ✅ Default encryption: SSE-S3 (AES256)
+- ✅ Block public access: On (all 4 settings)
+- ✅ Bucket policy: Denies non-HTTPS access
+- ✅ Bucket ARN output: arn:aws:s3:::grc-module-bucket-2024-291846646255
+
+**Cleanup Confirmed:**
+- ✅ All 5 resources destroyed with terraform destroy
+- ✅ No leftover resources
+
 **Key Takeaways:**
-- Modules enable code reuse
-- CloudFormation is AWS-native IaC
-- Compliance can be codified
-- IaC supports automated provisioning
-- CI/CD integration enables safe deployments
+- Modules enable code reuse and standardization
+- Module structure: main.tf, variables.tf, outputs.tf
+- depends_on fixes resource dependency issues
+- Modules simplify main configuration
+- Module outputs enable inter-module communication
+- Destroy command cleans up all module resources
 
 ---
 
