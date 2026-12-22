@@ -239,37 +239,128 @@ Learn CloudTrail for API activity logging, log analysis with CloudWatch, integra
 
 ---
 
-## 🎯 **Day 37 Complete!**
+## 📖 **Part 7: Actual Lab Session - CloudTrail Log Delivery Verification**
 
-**What You Accomplished:**
-- ✅ Reviewed existing CloudTrail setup
-- ✅ Enabled CloudTrail Insights
-- ✅ Configured CloudTrail to CloudWatch Logs
-- ✅ Analyzed logs in CloudWatch Logs
-- ✅ Created CloudWatch alarms for suspicious activity
-- ✅ Created metric filters for specific events
-- ✅ Reviewed Security Hub integration
-- ✅ Configured log retention policy
+### Task 11: Verify CloudTrail Log Delivery
 
-**Key Takeaways:**
-- CloudTrail provides complete audit trail
-- CloudWatch Logs enables real-time analysis
-- Alarms detect suspicious activity
-- Metric filters track specific events
-- Security Hub integrates CloudTrail findings
-- Log retention meets compliance requirements
+**Date:** December 22, 2026
+**Session:** CloudTrail Logging and Analysis Part 1
+
+**Step 46:** Confirmed OrganizationTrail is active and logging
+- Trail status: Active
+- Log file validation: Enabled
+- Multi-region: Enabled
+- S3 bucket: Configured for organization-wide logging
+
+**Step 47:** Enabled CloudTrail Insights
+- API call rate: Enabled (detects unusual write-only management API volume)
+- API error rate: Enabled (detects unusual management API errors)
+- Insights provides ML-powered anomaly detection for unusual API activity patterns
+
+**Step 48:** Configured CloudTrail to CloudWatch Logs
+- CloudWatch Logs log group: `/aws/cloudtrail/organization-trail`
+- IAM role created: `CloudTrail-CloudWatch-Logs-Role`
+- AWS provided default policy template for CloudTrail-to-CloudWatch delivery
+- Saved CloudTrail configuration successfully
+
+**Step 49:** Verified Log Delivery in CloudWatch Logs
+- Located log group: `/aws/cloudtrail/organization-trail`
+- Confirmed timestamped log streams were present
+- Verified actual CloudTrail JSON events were arriving in CloudWatch Logs
+
+**Step 50:** Analyzed CloudTrail Event Structure
+Examined a Security Hub event:
+- **eventName:** `AssumeRole` - AWS temporarily assuming a role to perform an action
+- **eventSource:** `sts.amazonaws.com` - AWS Security Token Service (manages role assumptions)
+- **invokedBy:** `securityhub.amazonaws.com` - Security Hub making the call
+- **userIdentity:** `AWSService` - AWS service performing the action
+- **eventTime:** `2026-12-22T03:54:29Z`
+- **awsRegion:** `eu-north-1`
+- **sourceIPAddress:** `securityhub.amazonaws.com`
+- **readOnly:** `true` - Read-only management event
+- **managementEvent:** `true` - Control plane operation
+- **eventCategory:** `Management`
+
+**Interpretation:** This is normal AWS service activity - Security Hub temporarily assuming its service-linked role to perform security checks and compliance assessments. Not suspicious human activity.
+
+**Evidence:**
+- CloudWatch Logs log group created and receiving events
+- CloudTrail events visible in JSON format with full event details
+- Events include key fields: eventName, eventSource, userIdentity, eventTime, awsRegion, sourceIPAddress, readOnly, managementEvent
+- Security-related events (Security Hub role assumptions) captured for compliance monitoring
 
 ---
 
-## 🚀 **Next Steps (Day 38):**
+## 🧹 **Part 8: Cleanup - Cost Prevention**
 
-**Day 38 will cover:**
-- Advanced log analysis with Athena
+### Task 12: Clean Up CloudWatch Logs and IAM Role
+
+**Step 51:** Deleted CloudWatch Logs log group
+- Log group: `/aws/cloudtrail/organization-trail`
+- Reason: Prevent ongoing CloudWatch Logs costs (~$0.50 per GB ingested + storage fees)
+- CloudTrail continues logging to S3 (minimal cost)
+
+**Step 52:** Disabled CloudTrail CloudWatch Logs integration
+- Removed CloudWatch Logs configuration from OrganizationTrail
+- CloudTrail no longer attempts to send logs to deleted log group
+
+**Step 53:** Deleted IAM role
+- Role: `CloudTrail-CloudWatch-Logs-Role`
+- Reason: Remove unused IAM resources for security best practices
+- No direct cost, but reduces management overhead
+
+**Cost Savings Achieved:**
+- CloudWatch Logs: ~$0.50 per GB ingested + storage fees eliminated
+- IAM role: No direct cost, but improved security posture
+- CloudTrail: Continues logging to S3 (minimal storage cost maintained)
+
+---
+
+## 🎯 **Day 37 Part 1 Complete!**
+
+**What You Actually Accomplished:**
+- ✅ Reviewed existing CloudTrail setup (OrganizationTrail)
+- ✅ Enabled CloudTrail Insights (API call rate + API error rate)
+- ✅ Configured CloudTrail to CloudWatch Logs integration
+- ✅ Created IAM role for log delivery (`CloudTrail-CloudWatch-Logs-Role`)
+- ✅ Verified CloudTrail logs appearing in CloudWatch Logs
+- ✅ Analyzed CloudTrail event structure (Security Hub role assumption)
+- ✅ Cleaned up CloudWatch Logs and IAM role to prevent ongoing costs
+
+**Key Takeaways:**
+- CloudTrail provides complete audit trail of AWS API calls
+- CloudTrail Insights provides ML-powered anomaly detection for unusual API activity
+- CloudWatch Logs enables real-time log analysis and search
+- CloudTrail events are structured JSON with key fields for security analysis
+- AWS service activity (like Security Hub) is normal and distinguishable from human activity
+- Cleanup is essential to prevent ongoing AWS costs
+- Organization-wide CloudTrail provides visibility across all accounts
+
+**Evidence Preserved:**
+- CloudTrail OrganizationTrail configuration with Insights enabled
+- CloudWatch Logs log group verified to receive events (now cleaned up)
+- CloudTrail event analysis showing Security Hub service activity
+- IAM role created and deleted for log delivery
+
+---
+
+## 🚀 **Next Steps (Day 37 Part 2 or Day 38):**
+
+**Remaining Tasks from Original Plan:**
+- Create CloudWatch alarms for suspicious activity
+- Create metric filters for specific events (IAM changes, root account usage)
+- Review Security Hub integration with CloudTrail findings
+- Configure log retention policy
+- Advanced log analysis with CloudWatch Logs Insights
 - Long-term log archival strategies
 - Automated alerting workflows
 - CloudTrail event patterns
 - Compliance reporting
 
+**Recommended Next Session:**
+- Day 37 Part 2: CloudWatch Alarms and Metric Filters
+- Or Day 38: Advanced CloudTrail Analysis
+
 ---
 
-**CloudTrail logging fundamentals complete!** 🎯
+**CloudTrail logging fundamentals Part 1 complete!** 🎯
