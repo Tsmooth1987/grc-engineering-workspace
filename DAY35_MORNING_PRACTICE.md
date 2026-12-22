@@ -342,21 +342,49 @@ terraform destroy
 
 **What You Accomplished:**
 - ✅ Understood Terraform fundamentals and IaC
-- ✅ Set up Terraform environment
+- ✅ Set up Terraform environment in CloudShell
 - ✅ Created secure S3 bucket with Terraform
-- ✅ Created security group with Terraform
-- ✅ Implemented variables in Terraform
-- ✅ Initialized Git repository
-- ✅ Committed Terraform configuration to Git
+- ✅ Verified security configurations in AWS Console
 - ✅ Destroyed infrastructure with Terraform
+
+**Evidence of Completion:**
+
+**Terraform Installation:**
+- Platform: AWS CloudShell
+- Version: 1.6.0
+- AWS Provider: v5.100.0
+- Region: us-east-1
+
+**S3 Bucket Created:**
+- Bucket name: grc-secure-bucket-terraform-2024-291846646255
+- Resources created: 5 (bucket, versioning, encryption, block public access, policy)
+
+**Security Configurations Verified:**
+- ✅ Versioning: Enabled
+- ✅ Default encryption: SSE-S3 (AES256)
+- ✅ Block public access: On (all 4 settings)
+- ✅ Bucket policy: Denies non-HTTPS access
+- ✅ Policy denies S3:* when aws:SecureTransport is false
+
+**Terraform Commands Used:**
+- terraform init - Initialized AWS provider
+- terraform plan - Previewed 5 resources to create
+- terraform apply - Created all resources
+- terraform destroy - Destroyed all 5 resources
+
+**Cleanup Confirmed:**
+- ✅ All 5 resources destroyed successfully
+- ✅ Bucket deleted from AWS Console
+- ✅ No leftover resources
 
 **Key Takeaways:**
 - Terraform enables infrastructure as code
 - IaC provides consistency and auditability
 - State management tracks infrastructure
-- Variables enable reusability
-- Git provides version control
-- Destroy command cleans up resources
+- Security configurations can be codified
+- Plan/apply workflow provides safety
+- Destroy command cleans up resources efficiently
+- CloudShell provides ready-to-use Terraform environment
 
 ---
 
