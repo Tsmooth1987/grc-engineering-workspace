@@ -316,9 +316,92 @@ Examined a Security Hub event:
 
 ---
 
-## 🎯 **Day 37 Part 1 Complete!**
+## 📖 **Part 9: EventBridge Rules for CloudTrail Monitoring**
+
+### Task 13: Create EventBridge Rule for IAM Security Alerts
+
+**Date:** December 22, 2026
+**Session:** CloudTrail Logging and Analysis Part 2
+
+**Rationale:** CloudWatch Alarms require CloudWatch Logs integration (which incurs costs). EventBridge provides a more cost-effective alternative for real-time CloudTrail event monitoring with SNS email alerts.
+
+**Step 54:** Created EventBridge rule `IAM-Changes-Alert`
+- Used EventBridge Advanced Builder
+- Rule type: Rule with an event pattern
+- Event pattern configured to capture critical IAM actions
+
+**Event Pattern:**
+```json
+{
+  "source": ["aws.iam"],
+  "detail-type": ["AWS API Call via CloudTrail"],
+  "detail": {
+    "eventSource": ["iam.amazonaws.com"],
+    "eventName": [
+      "CreateUser",
+      "DeleteUser",
+      "AttachRolePolicy",
+      "DetachRolePolicy",
+      "PutUserPolicy",
+      "DeleteUserPolicy",
+      "PutRolePolicy",
+      "DeleteRolePolicy",
+      "AddUserToGroup",
+      "RemoveUserFromGroup",
+      "CreateAccessKey",
+      "DeleteAccessKey",
+      "UpdateAccessKey"
+    ]
+  }
+}
+```
+
+**Event Pattern Explanation:**
+- **source:** `aws.iam` - Captures IAM service events
+- **detail-type:** `AWS API Call via CloudTrail` - CloudTrail API call events
+- **detail.eventSource:** `iam.amazonaws.com` - IAM API calls
+- **detail.eventName:** Specific critical IAM actions only (not read operations)
+
+**Step 55:** Configured SNS target
+- Target: SNS topic `GRC Alert` (existing topic from previous labs)
+- IAM role automatically created: `Amazon_EventBridge_Invoke_Sns_824060203`
+- Permissions: EventBridge automatically configured to send to SNS
+
+**Step 56:** Tested EventBridge rule
+- Created test IAM user: `test-user-eventbridge`
+- Received email alert for `CreateUser` action
+- Deleted test user: `test-user-eventbridge`
+- Received email alert for `DeleteUser` action
+- Both alerts delivered successfully to `GRC Alert` SNS topic
+
+**Step 57:** Decision: Keep rule active
+- EventBridge rule kept active for ongoing security monitoring
+- Cost: ~$1.00 per million events (very affordable)
+- Benefit: Real-time alerts for critical IAM changes
+- Enables rapid response to security incidents
+
+**Evidence:**
+- EventBridge rule `IAM-Changes-Alert` created and active
+- Event pattern captures critical IAM actions only (not read operations)
+- SNS target `GRC Alert` successfully delivers email alerts
+- Two email alerts received: CreateUser and DeleteUser
+- Rule verified working with real test events
+
+**Key Takeaways:**
+- EventBridge provides real-time CloudTrail event monitoring without CloudWatch Logs costs
+- Event patterns filter for specific suspicious actions (avoiding alert fatigue)
+- SNS delivers email alerts for security notifications
+- EventBridge rules are cost-effective (~$1.00 per million events)
+- Real-time alerts enable rapid response to security incidents
+- Targeting critical actions only (not read operations) reduces false positives
+
+---
+
+## 🎯 **Day 37 Complete!**
 
 **What You Actually Accomplished:**
+
+**Part 1 - CloudTrail Log Delivery Verification:**
 - ✅ Reviewed existing CloudTrail setup (OrganizationTrail)
 - ✅ Enabled CloudTrail Insights (API call rate + API error rate)
 - ✅ Configured CloudTrail to CloudWatch Logs integration
@@ -327,12 +410,23 @@ Examined a Security Hub event:
 - ✅ Analyzed CloudTrail event structure (Security Hub role assumption)
 - ✅ Cleaned up CloudWatch Logs and IAM role to prevent ongoing costs
 
+**Part 2 - EventBridge Rules for CloudTrail Monitoring:**
+- ✅ Created EventBridge rule `IAM-Changes-Alert`
+- ✅ Configured event pattern for critical IAM actions (13 specific actions)
+- ✅ Set SNS topic `GRC Alert` as target
+- ✅ IAM role automatically created for EventBridge permissions
+- ✅ Tested rule with CreateUser - received email alert
+- ✅ Tested rule with DeleteUser - received email alert
+- ✅ Rule kept active for ongoing security monitoring
+
 **Key Takeaways:**
 - CloudTrail provides complete audit trail of AWS API calls
 - CloudTrail Insights provides ML-powered anomaly detection for unusual API activity
-- CloudWatch Logs enables real-time log analysis and search
+- CloudWatch Logs enables real-time log analysis and search (but incurs costs)
 - CloudTrail events are structured JSON with key fields for security analysis
 - AWS service activity (like Security Hub) is normal and distinguishable from human activity
+- EventBridge provides cost-effective real-time CloudTrail monitoring with SNS alerts
+- Event patterns filter for specific suspicious actions to avoid alert fatigue
 - Cleanup is essential to prevent ongoing AWS costs
 - Organization-wide CloudTrail provides visibility across all accounts
 
@@ -341,26 +435,31 @@ Examined a Security Hub event:
 - CloudWatch Logs log group verified to receive events (now cleaned up)
 - CloudTrail event analysis showing Security Hub service activity
 - IAM role created and deleted for log delivery
+- EventBridge rule `IAM-Changes-Alert` created and active
+- Event pattern for critical IAM actions documented
+- Two email alerts received and verified (CreateUser and DeleteUser)
+
+**Cost Considerations:**
+- CloudWatch Logs: Cleaned up to prevent ~$0.50 per GB ingested + storage fees
+- EventBridge: Kept active at ~$1.00 per million events (very affordable)
+- CloudTrail: Continues logging to S3 (minimal storage cost maintained)
 
 ---
 
-## 🚀 **Next Steps (Day 37 Part 2 or Day 38):**
+## 🚀 **Next Steps (Day 38):**
 
 **Remaining Tasks from Original Plan:**
-- Create CloudWatch alarms for suspicious activity
-- Create metric filters for specific events (IAM changes, root account usage)
 - Review Security Hub integration with CloudTrail findings
-- Configure log retention policy
+- Configure log retention policy for S3
 - Advanced log analysis with CloudWatch Logs Insights
 - Long-term log archival strategies
 - Automated alerting workflows
-- CloudTrail event patterns
+- CloudTrail event patterns for other services (S3, EC2, etc.)
 - Compliance reporting
 
 **Recommended Next Session:**
-- Day 37 Part 2: CloudWatch Alarms and Metric Filters
-- Or Day 38: Advanced CloudTrail Analysis
+- Day 38: Advanced CloudTrail Analysis and Security Hub Integration
 
 ---
 
-**CloudTrail logging fundamentals Part 1 complete!** 🎯
+**CloudTrail logging and EventBridge monitoring complete!** 🎯
